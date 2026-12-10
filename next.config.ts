@@ -1,12 +1,13 @@
 import type { NextConfig } from 'next'
 
 const basePath = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''
+const staticPages = Boolean(basePath) || process.env.NEXT_PUBLIC_PAGES_EXPORT === '1'
 
 const config: NextConfig = {
   poweredByHeader: false,
-  ...(basePath && { basePath, output: 'export', trailingSlash: true, images: { unoptimized: true } }),
+  ...(staticPages && { basePath, output: 'export', trailingSlash: true, images: { unoptimized: true } }),
   turbopack: { root: process.cwd() },
-  ...(!basePath && { async headers() {
+  ...(!staticPages && { async headers() {
     return [{
       source: '/:path*',
       headers: [
