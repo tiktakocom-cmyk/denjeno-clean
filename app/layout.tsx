@@ -25,6 +25,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <details className="mobile-nav"><summary>منو</summary><nav aria-label="منوی موبایل">{navigation.map(([title, href]) => <Link key={href} href={href}>{title}</Link>)}</nav></details>
     </header>
     <main id="main">{children}</main>
-    <footer className="section footer"><Link className="brand" href="/"><strong>دنجِ نو</strong><small lang="en">DENJENO</small></Link><p>همان خانه، حسی تازه.</p><nav aria-label="پیوندهای پایانی"><Link href="/#services">خدمات</Link><Link href="/#tools">ابزارها</Link><Link href="/guides">راهنماها</Link><Link href="/for-professionals">همکاری حرفه‌ای</Link><Link href="/project-brief">تعریف پروژه</Link><Link href="/about">دربارهٔ ما</Link><Link href="/privacy">حریم خصوصی</Link><Link href="/terms">شرایط استفاده</Link></nav></footer>
+    <footer className="section footer"><Link className="brand" href="/"><strong>دنجِ نو</strong><small lang="en">DENJENO</small></Link><p>همان خانه، حسی تازه.</p><p>تماس با دنژنو <a href="tel:+982147006700" dir="ltr">02147006700</a></p><nav aria-label="پیوندهای پایانی"><Link href="/#services">خدمات</Link><Link href="/#tools">ابزارها</Link><Link href="/guides">راهنماها</Link><Link href="/for-professionals">همکاری حرفه‌ای</Link><Link href="/project-brief">تعریف پروژه</Link><Link href="/about">دربارهٔ ما</Link><Link href="/privacy">حریم خصوصی</Link><Link href="/terms">شرایط استفاده</Link></nav></footer>
   </body></html>
 }
