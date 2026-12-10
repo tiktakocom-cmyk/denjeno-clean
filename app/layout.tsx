@@ -1,0 +1,30 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import '@fontsource-variable/vazirmatn'
+import './globals.css'
+
+export const metadata: Metadata = {
+  title: { default: 'دنجِ نو | شوروم دیجیتال خانه', template: '%s | دنجِ نو' },
+  description: 'راهنمای انتخاب متریال، طراحی آشپزخانه و تعریف پروژهٔ بازسازی خانه',
+  robots: { index: false, follow: false },
+}
+
+const navigation = [
+  ['خانه', '/'], ['کابینت آشپزخانه', '/services/kitchen'], ['کمد و فضای ذخیره‌سازی', '/services/wardrobe'],
+  ['دکوراسیون داخلی', '/services/bespoke'], ['بازسازی', '/services/renovation'], ['پروژه‌ها', '/#projects'],
+  ['ایده‌ها و راهنماها', '/guides'], ['ابزارهای هوشمند', '/#tools'], ['ویژه طراحان', '/for-professionals'],
+]
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <html lang="fa" dir="rtl"><body>
+    <a className="skip" href="#main">رفتن به محتوای اصلی</a>
+    <header className="site-header">
+      <Link className="brand" href="/"><strong>دنجِ نو</strong><small lang="en" dir="ltr">DENJENO</small></Link>
+      <nav className="desktop-nav" aria-label="منوی اصلی">{navigation.map(([title, href]) => <Link key={href} href={href}>{title}</Link>)}</nav>
+      <div className="header-actions"><Link href="/guides#search">جست‌وجو</Link><Link className="button small" href="/project-brief">مشاوره طراحی و اجرا</Link></div>
+      <details className="mobile-nav"><summary>منو</summary><nav aria-label="منوی موبایل">{navigation.map(([title, href]) => <a key={href} href={href}>{title}</a>)}</nav></details>
+    </header>
+    <main id="main">{children}</main>
+    <footer className="section footer"><Link className="brand" href="/"><strong>دنجِ نو</strong><small lang="en">DENJENO</small></Link><p>همان خانه، حسی تازه.</p><nav aria-label="پیوندهای پایانی"><Link href="/#services">خدمات</Link><Link href="/#tools">ابزارها</Link><Link href="/guides">راهنماها</Link><Link href="/for-professionals">همکاری حرفه‌ای</Link><Link href="/project-brief">تعریف پروژه</Link><Link href="/about">دربارهٔ ما</Link><Link href="/privacy">حریم خصوصی</Link><Link href="/terms">شرایط استفاده</Link></nav></footer>
+  </body></html>
+}
