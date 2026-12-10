@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useSyncExternalStore } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { Suspense, useState, useSyncExternalStore } from 'react'
 import { colors, materials, services } from '@/lib/catalog'
 
 const preferenceKey = 'denjeno-preferences-v1'
@@ -48,9 +49,16 @@ const allowedStyles = ['مدرن', 'نئوکلاسیک', 'کلاسیک', 'هنو
 const numbers = (text: string) => text.replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15)).replace('٫', '.')
 const subscribe = () => () => {}
 
-export function ProjectBrief({ service, professional }: { service: string; professional: boolean }) {
+export function ProjectBrief() {
+  return <Suspense fallback={<h1>پروژهٔ خانه‌تان را تعریف کنید.</h1>}><ProjectBriefContent/></Suspense>
+}
+
+function ProjectBriefContent() {
+  const params = useSearchParams()
+  const service = params.get('service') ?? ''
+  const professional = params.get('audience') === 'professional'
   const ready = useSyncExternalStore(subscribe, () => true, () => false)
-  return ready ? <BriefForm service={service} professional={professional}/> : <p role="status">در حال آماده‌سازی پرونده…</p>
+  return <><h1>{professional ? 'پروندهٔ همکاری حرفه‌ای' : 'پروژهٔ خانه‌تان را تعریف کنید.'}</h1>{ready ? <BriefForm key={service + ':' + professional} service={service} professional={professional}/> : <p role="status">در حال آماده‌سازی پرونده…</p>}</>
 }
 
 function BriefForm({ service, professional }: { service: string; professional: boolean }) {

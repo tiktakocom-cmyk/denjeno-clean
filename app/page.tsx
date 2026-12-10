@@ -6,6 +6,7 @@ import { CompareSlider } from '@/components/compare-slider'
 import { services } from '@/lib/catalog'
 import { guides } from '@/lib/guides'
 import { tools } from '@/lib/tools'
+import { asset } from '@/lib/asset'
 
 const steps = ['شناخت نیازها و بودجه', 'مشاوره تخصصی', 'طراحی و انتخاب متریال', 'ساخت سفارشی', 'نصب، تحویل و پشتیبانی']
 const icons = [Ruler, SwatchBook, PanelsTopLeft, Shapes, ListChecks, Box]
@@ -18,13 +19,13 @@ export default function Home() {
         <div className="actions"><Link className="button" href="/project-brief">شروع طراحی خانه‌ام <ArrowLeft size={18} aria-hidden/></Link><Link className="button outline" href="/tools/kitchen-cost-calculator">برآورد هزینه پروژه</Link></div>
         <ul className="values"><li>طراحی اختصاصی</li><li>ساخت سفارشی</li><li>اجرای تخصصی</li></ul>
       </div>
-      <figure className="hero-photo"><Image src="/interiors/kitchen.webp" alt="آشپزخانه‌ با کابینت بلوطی، جزیرهٔ سنگ روشن و نور روز" fill sizes="(max-width: 800px) 100vw, 55vw" preload/><figcaption>تصویر مفهومی طراحی</figcaption></figure>
+      <figure className="hero-photo"><Image src={asset('/interiors/kitchen.webp')} alt="آشپزخانه‌ با کابینت بلوطی، جزیرهٔ سنگ روشن و نور روز" fill sizes="(max-width: 800px) 100vw, 55vw" preload/><figcaption>تصویر مفهومی طراحی</figcaption></figure>
     </section>
     <section className="section search-section"><h2>برای خانه‌تان چه سؤالی دارید؟</h2><p>پاسخ سؤال‌هایتان درباره طراحی، متریال، هزینه و بازسازی را پیدا کنید.</p><Advisor/></section>
     <section className="section" id="services"><h2>خانه‌تان را دوباره تصور کنید.</h2><div className="grid">{services.slice(0, 6).map((service, index) => {
       const Icon = serviceSymbols[index]
       return <Link href={'/services/' + service.slug} key={service.slug} className="service">
-        <div className="service-photo"><Image src={'/interiors/' + service.slug + '.webp'} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"/></div>
+        <div className="service-photo"><Image src={asset('/interiors/' + service.slug + '.webp')} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"/></div>
         <div className="card-copy"><Icon size={21} aria-hidden/><h3>{service.name}</h3><p>{service.detail.split('. ')[0]}.</p><span className="text-link">مشاهده خدمت <ArrowLeft size={17} aria-hidden/></span></div>
       </Link>
     })}</div></section>

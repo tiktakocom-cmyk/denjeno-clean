@@ -28,3 +28,5 @@ npm test
 مدل داده، محدودیت‌ها و نقاط اتصال آتی در [معماری شوروم](docs/architecture.md) آمده‌اند.
 
 الگوی CI در [مستندات](docs/github-actions-ci.yml) قرار دارد. فعال‌سازی آن در GitHub به دسترسی workflow نیاز دارد.
+
+برای تولید خروجی استاتیک GitHub Pages، متغیر `NEXT_PUBLIC_PAGES_BASE_PATH` را روی مسیر مخزن پیش‌نمایش، مانند `/denjeno-preview`، تنظیم کنید و `npm run build` را اجرا کنید. فقط محتوای پوشهٔ `out/` همراه با یک فایل خالی `.nojekyll` به شاخهٔ میزبانی منتقل می‌شود.

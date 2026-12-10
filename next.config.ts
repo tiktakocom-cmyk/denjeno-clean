@@ -1,9 +1,12 @@
 import type { NextConfig } from 'next'
 
+const basePath = process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ''
+
 const config: NextConfig = {
   poweredByHeader: false,
+  ...(basePath && { basePath, output: 'export', trailingSlash: true, images: { unoptimized: true } }),
   turbopack: { root: process.cwd() },
-  async headers() {
+  ...(!basePath && { async headers() {
     return [{
       source: '/:path*',
       headers: [
@@ -13,7 +16,7 @@ const config: NextConfig = {
         { key: 'X-Frame-Options', value: 'DENY' },
       ],
     }]
-  },
+  } }),
 }
 
 export default config
