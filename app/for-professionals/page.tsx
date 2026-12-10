@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site-link'
 
 export const metadata = { title: 'همکاری با طراحان و معماران' }
 

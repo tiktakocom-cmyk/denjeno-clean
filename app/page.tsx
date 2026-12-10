@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/site-link'
 import { ArrowLeft, Box, PanelsTopLeft, Ruler, SwatchBook, ListChecks, Shapes } from 'lucide-react'
 import { Advisor } from '@/components/advisor'
 import { CompareSlider } from '@/components/compare-slider'
