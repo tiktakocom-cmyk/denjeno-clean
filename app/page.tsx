@@ -7,6 +7,20 @@ import { services } from '@/lib/catalog'
 import { guides } from '@/lib/guides'
 import { tools } from '@/lib/tools'
 import { asset } from '@/lib/asset'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو',
+  description: 'از طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی کامل خانه در تهران و کرج، با پیش‌فاکتور شفاف، متریال درجه یک و ضمانت کتبی کیفیت. تماس: 02147006700',
+  alternates: {
+    canonical: 'https://www.denjeno.com',
+  },
+  openGraph: {
+    title: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو',
+    description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف و ضمانت کتبی کیفیت.',
+    url: 'https://www.denjeno.com',
+  },
+}
 
 const steps = ['شناخت نیازها و بودجه', 'مشاوره تخصصی', 'طراحی و انتخاب متریال', 'ساخت سفارشی', 'نصب، تحویل و پشتیبانی']
 const icons = [Ruler, SwatchBook, PanelsTopLeft, Shapes, ListChecks, Box]
@@ -50,7 +64,7 @@ export default function Home() {
             name: g.title,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: g.answer + ' (تماس مشاوره: 02147006700 - خدمت‌رسانی در تهران و کرج)'
+              text: g.answer
             }
           }))
         })
