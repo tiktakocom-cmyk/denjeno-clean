@@ -4,9 +4,20 @@ import '@fontsource-variable/vazirmatn'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: { default: 'دنجِ نو | شوروم دیجیتال خانه', template: '%s | دنجِ نو' },
-  description: 'راهنمای انتخاب متریال، طراحی آشپزخانه و تعریف پروژهٔ بازسازی خانه',
-  robots: { index: false, follow: false },
+  title: { default: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو', template: '%s | دنجِ نو' },
+  description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف، متریال درجه یک و مشاوره تخصصی. تماس: 02147006700',
+  robots: { index: true, follow: true },
+  alternates: {
+    canonical: 'https://denjeno.com',
+  },
+  openGraph: {
+    title: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو',
+    description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف و ضمانت کتبی کیفیت.',
+    url: 'https://denjeno.com',
+    siteName: 'دنجِ نو | Denjeno',
+    locale: 'fa_IR',
+    type: 'website',
+  },
 }
 
 const navigation = [
@@ -25,6 +36,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <details className="mobile-nav"><summary>منو</summary><nav aria-label="منوی موبایل">{navigation.map(([title, href]) => <Link key={href} href={href}>{title}</Link>)}</nav></details>
     </header>
     <main id="main">{children}</main>
-    <footer className="section footer"><Link className="brand" href="/"><strong>دنجِ نو</strong><small lang="en">DENJENO</small></Link><p>همان خانه، حسی تازه.</p><nav aria-label="پیوندهای پایانی"><Link href="/#services">خدمات</Link><Link href="/#tools">ابزارها</Link><Link href="/guides">راهنماها</Link><Link href="/for-professionals">همکاری حرفه‌ای</Link><Link href="/project-brief">تعریف پروژه</Link><Link href="/about">دربارهٔ ما</Link><Link href="/privacy">حریم خصوصی</Link><Link href="/terms">شرایط استفاده</Link></nav></footer>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'HomeAndConstructionBusiness',
+          name: 'دنجِ نو | Denjeno',
+          url: 'https://denjeno.com',
+          telephone: '+982147006700',
+          areaServed: ['Tehran', 'Karaj'],
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Tehran',
+            addressCountry: 'IR'
+          },
+          priceRange: '$$$',
+          description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج.'
+        })
+      }}
+    />
+    <footer className="section footer"><Link className="brand" href="/"><strong>دنجِ نو</strong><small lang="en">DENJENO</small></Link><p>همان خانه، حسی تازه.</p><nav aria-label="پیوندهایپایانی"><Link href="/#services">خدمات</Link><Link href="/#tools">ابزارها</Link><Link href="/guides">راهنماها</Link><Link href="/for-professionals">همکاری حرفه‌ای</Link><Link href="/project-brief">تعریف پروژه</Link><Link href="/about">دربارهٔ ما</Link><Link href="/privacy">حریم خصوصی</Link><Link href="/terms">شرایط استفاده</Link></nav></footer>
   </body></html>
 }
