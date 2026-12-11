@@ -131,3 +131,6 @@ caption { text-align: start; padding-block: .45rem }
   .compare-frame { aspect-ratio: 3 / 2 }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+section[id], [id] { scroll-margin-top: 90px; }
+

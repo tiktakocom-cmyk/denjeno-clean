@@ -11,7 +11,13 @@ export const generateStaticParams = () => services.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const current = services.find(item => item.slug === slug)
-  return { title: current?.name, description: current?.detail }
+    const canonicalUrl = "https://www.denjeno.com/services/" + slug
+  return {
+    title: current?.name,
+    description: current?.detail,
+    alternates: { canonical: canonicalUrl },
+    openGraph: { url: canonicalUrl },
+  }
 }
 
 export default async function Service({ params }: Props) {
@@ -22,3 +28,8 @@ export default async function Service({ params }: Props) {
     <figure><div className="service-photo"><Image src={asset('/interiors/' + (slug === 'renovation' ? 'bespoke' : slug) + '.webp')} alt={service.name} fill sizes="(max-width: 800px) 100vw, 50vw"/></div><figcaption>تصویر مفهومی طراحی</figcaption></figure>
   </section>
 }
+
+
+
+
+

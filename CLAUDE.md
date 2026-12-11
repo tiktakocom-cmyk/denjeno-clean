@@ -11,6 +11,13 @@
 
 ## ۲. قوانین بحرانی گیت و انتشار (CRITICAL REPOSITORY & RELEASE RULES)
 
+### میزبانی و انتشار نهایی (Deployment Target)
+- **مخزن انتشار نهایی:** میزبانی و انتشار نهایی سایت **فقط و فقط روی GitHub Pages** در مخزن `tiktakocom-cmyk/denjeno-preview` (آدرس لایو: `https://tiktakocom-cmyk.github.io/denjeno-preview/`) انجام می‌شود.
+- **ممنوعیت مطلق Vercel:** **هرگز از ابزارها، اسکریپت‌ها یا سرویس‌های Vercel استفاده نکن.** هیچ فایل یا تنظیماتی مربوط به Vercel در انتشار این پروژه مجاز نیست.
+
+### اکانت مجاز گیت‌هاب (Authorized GitHub Identity)
+- اکانت مجاز گیت‌هاب برای این پروژه فقط **`tiktakocom-cmyk`** است. قبل از هر دستور push یا ساخت PR، با فرمان `gh auth status` مطمئن شو روی `tiktakocom-cmyk` هستی و در غیر این صورت با `gh auth switch --user tiktakocom-cmyk` سوئیچ کن.
+
 ### ممنوعیت مطلق کامیت یا پوش مستقیم روی `main`
 - **NEVER commit directly to `main`.**
 - **NEVER push directly to `main`.**
