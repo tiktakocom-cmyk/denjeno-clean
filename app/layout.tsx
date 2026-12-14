@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   title: { default: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو', template: '%s | دنجِ نو' },
   description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف، متریال درجه یک و مشاوره تخصصی. تماس: 02147006700',
   robots: { index: true, follow: true },
+  icons: {
+    icon: '/favicon.png?v=2',
+    shortcut: '/favicon.png?v=2',
+    apple: '/favicon.png?v=2',
+  },
   openGraph: {
     title: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو',
     description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف و ضمانت کتبی کیفیت.',
@@ -28,7 +33,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="fa" dir="rtl"><body>
     <a className="skip" href="#main">رفتن به محتوای اصلی</a>
     <header className="site-header">
-      <Link className="brand" href="/"><strong>دنجِ نو</strong><small lang="en" dir="ltr">DENJENO</small></Link>
+      <Link className="brand" href="/">
+        <img src="/favicon.png" alt="دنجِ نو" style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'contain' }} />
+        <strong>دنجِ نو</strong>
+        <small lang="en" dir="ltr">DENJENO</small>
+      </Link>
       <nav className="desktop-nav" aria-label="منوی اصلی">{navigation.map(([title, href]) => <Link key={href} href={href}>{title}</Link>)}</nav>
       <div className="header-actions"><Link href="/guides#search">جست‌وجو</Link><a className="header-phone" href="tel:+982147006700" aria-label="تماس با دنجِ نو، 02147006700" dir="ltr">02147006700</a><Link className="button small" href="/project-brief">مشاوره طراحی و اجرا</Link></div>
       <details className="mobile-nav"><summary>منو</summary><nav aria-label="منوی موبایل">{navigation.map(([title, href]) => <Link key={href} href={href}>{title}</Link>)}</nav></details>
