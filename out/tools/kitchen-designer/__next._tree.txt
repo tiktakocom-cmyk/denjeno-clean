@@ -1,6 +1,0 @@
-:HL["/_next/static/chunks/3_3ki42-75fw5.css","style"]
-:HC["/",""]
-3:[["children",{"s":"__PAGE__","h":160}]]
-2:[["children",{"s":{"n":"slug","t":"d","k":"kitchen-designer","s":[]},"h":96,"c":"$Q3"}]]
-1:[["children",{"s":"tools","h":96,"c":"$Q2"}]]
-0:{"b":"gMsfXk_Rstwem06Z0rfhn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
