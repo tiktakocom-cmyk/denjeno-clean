@@ -7,7 +7,7 @@ import '@fontsource/vazirmatn/500.css'
 import '@fontsource/vazirmatn/600.css'
 import '@fontsource/vazirmatn/700.css'
 import '@fontsource/jetbrains-mono/500.css'
-import { SITE_INDEXABLE, SITE_URL } from '@/lib/site'
+import { CONTACT, SITE_INDEXABLE, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -57,8 +57,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           '@context': 'https://schema.org',
           '@type': 'HomeAndConstructionBusiness',
           name: 'دنجِ نو | Denjeno',
-          url: 'https://www.denjeno.com',
-          telephone: '+982147006700',
+          url: `${SITE_URL}/`,
+          telephone: CONTACT.phone.tel,
           areaServed: ['Tehran', 'Karaj'],
           address: {
             '@type': 'PostalAddress',
