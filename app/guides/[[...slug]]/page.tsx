@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const path = slug?.length ? '/guides/' + slug[0] + '/' : '/guides/'
   const canonicalUrl = SITE_URL + path
   return {
-    title: guide?.title ?? 'ایده‌ها و راهنماها',
-    description: guide?.answer,
+    title: guide ? { absolute: guide.title } : 'ایده‌ها و راهنماها',
+    ...(guide ? { description: guide.answer } : {}),
     alternates: { canonical: canonicalUrl },
     openGraph: { url: canonicalUrl },
   }

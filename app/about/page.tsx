@@ -1,7 +1,7 @@
 import { SITE_URL } from '@/lib/site'
 
 export const metadata = {
-  title: 'درباره دنجِ نو',
+  title: { absolute: 'درباره دنجِ نو' },
   alternates: { canonical: `${SITE_URL}/about/` },
 }
 
