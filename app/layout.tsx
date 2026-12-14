@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import Link from '@/components/site-link'
 import '@fontsource-variable/vazirmatn'
+import { SITE_INDEXABLE } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.denjeno.com'),
   title: { default: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو', template: '%s | دنجِ نو' },
   description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف، متریال درجه یک و مشاوره تخصصی. تماس: 02147006700',
-  robots: { index: true, follow: true },
+  robots: SITE_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   icons: {
     icon: '/favicon.ico?v=2',
     shortcut: '/favicon.ico?v=2',
