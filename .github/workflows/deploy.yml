@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
 
       - name: Install dependencies
@@ -32,14 +32,18 @@ jobs:
 
       - name: Build with Next.js
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || '' }}
-          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER || '' }}
+          NEXT_PUBLIC_PAGES_EXPORT: '1'
         run: npm run build
+
+      - name: Verify static export
+        run: |
+          test -f out/index.html || { echo "out/ not generated"; exit 1; }
 
       - name: Copy CNAME and .nojekyll
         run: |
-          if [ -f public/CNAME ]; then cp public/CNAME out/CNAME; fi
-          if [ -f public/.nojekyll ]; then cp public/.nojekyll out/.nojekyll; else touch out/.nojekyll; fi
+          # Next copies public/CNAME into out/ during export; only verify it exists.
+          test -f out/CNAME
+          touch out/.nojekyll
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
