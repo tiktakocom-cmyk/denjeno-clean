@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from '@/components/site-link'
 import '@fontsource-variable/vazirmatn'
-import { SITE_INDEXABLE } from '@/lib/site'
+import { SITE_INDEXABLE, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.denjeno.com'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو', template: '%s | دنجِ نو' },
   description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف، متریال درجه یک و مشاوره تخصصی. تماس: 02147006700',
   robots: SITE_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو',
     description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف و ضمانت کتبی کیفیت.',
-    url: 'https://www.denjeno.com',
+    url: `${SITE_URL}/`,
     siteName: 'دنجِ نو | Denjeno',
     locale: 'fa_IR',
     type: 'website',

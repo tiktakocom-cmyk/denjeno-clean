@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { services } from '@/lib/catalog'
 import { asset } from '@/lib/asset'
+import { SITE_URL } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 export const generateStaticParams = () => services.map(({ slug }) => ({ slug }))
@@ -11,7 +12,7 @@ export const generateStaticParams = () => services.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const current = services.find(item => item.slug === slug)
-    const canonicalUrl = "https://www.denjeno.com/services/" + slug
+    const canonicalUrl = `${SITE_URL}/services/${slug}/`
   return {
     title: current?.name,
     description: current?.detail,

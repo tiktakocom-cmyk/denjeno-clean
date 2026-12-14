@@ -3,6 +3,7 @@ import Link from '@/components/site-link'
 import { notFound } from 'next/navigation'
 import { Advisor } from '@/components/advisor'
 import { guides } from '@/lib/guides'
+import { SITE_URL } from '@/lib/site'
 
 type Props = { params: Promise<{ slug?: string[] }> }
 const findGuide = (slug?: string[]) => slug?.length === 1 ? guides.find(guide => guide.slug === slug[0]) : undefined
@@ -13,8 +14,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params; const guide = findGuide(resolvedParams.slug); const slug = resolvedParams.slug
-    const path = slug?.length ? '/guides/' + slug[0] : '/guides'
-  const canonicalUrl = 'https://www.denjeno.com' + path
+    const path = slug?.length ? '/guides/' + slug[0] + '/' : '/guides/'
+  const canonicalUrl = SITE_URL + path
   return {
     title: guide?.title ?? 'ایده‌ها و راهنماها',
     description: guide?.answer,
