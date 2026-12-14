@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   description: 'طراحی اختصاصی کابینت آشپزخانه، کمد دیواری و بازسازی خانه در تهران و کرج. پیش‌فاکتور شفاف، متریال درجه یک و مشاوره تخصصی. تماس: 02147006700',
   robots: { index: true, follow: true },
   icons: {
-    icon: '/favicon.png?v=2',
-    shortcut: '/favicon.png?v=2',
-    apple: '/favicon.png?v=2',
+    icon: '/favicon.ico?v=2',
+    shortcut: '/favicon.ico?v=2',
+    apple: '/favicon.ico?v=2',
   },
   openGraph: {
     title: 'طراحی و اجرای کابینت آشپزخانه و بازسازی خانه در تهران و کرج | دنجِ نو',
@@ -34,7 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <a className="skip" href="#main">رفتن به محتوای اصلی</a>
     <header className="site-header">
       <Link className="brand" href="/">
-        <img src="/favicon.png" alt="دنجِ نو" style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'contain' }} />
+        <img src="/favicon.ico" alt="دنجِ نو" style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'contain' }} />
         <strong>دنجِ نو</strong>
         <small lang="en" dir="ltr">DENJENO</small>
       </Link>
