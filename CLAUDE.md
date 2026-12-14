@@ -12,7 +12,9 @@
 ## ۲. قوانین بحرانی گیت و انتشار (CRITICAL REPOSITORY & RELEASE RULES)
 
 ### میزبانی و انتشار نهایی (Deployment Target)
-- **مخزن انتشار نهایی:** میزبانی و انتشار نهایی سایت **فقط و فقط روی GitHub Pages** در مخزن `tiktakocom-cmyk/denjeno-preview` (آدرس لایو: `https://tiktakocom-cmyk.github.io/denjeno-preview/`) انجام می‌شود.
+- **مخزن و میزبانی:** مخزن پروژه `tiktakocom-cmyk/denjeno-clean` است. میزبانی و انتشار نهایی سایت فقط روی GitHub Pages انجام میشود و دامنهٔ تنظیمشده `www.denjeno.com` است (فایل `public/CNAME`).
+- **روش استقرار:** workflow `.github/workflows/deploy.yml` با هر push به شاخهٔ `main` و همچنین `workflow_dispatch` اجرا میشود. وابستگیها با `npm ci` نصب میشوند و خروجی static export با `NEXT_PUBLIC_PAGES_EXPORT=1 npm run build` ساخته میشود؛ سپس وجود `out/index.html` و `out/CNAME` بررسی میشود، فایل `out/.nojekyll` ایجاد میشود و پوشهٔ `out/` به GitHub Pages منتشر میگردد.
+- **متغیر `NEXT_PUBLIC_PAGES_BASE_PATH`:** در استقرار فعلی ([www.denjeno.com](http://www.denjeno.com) در ریشهٔ دامنه) استفاده نمیشود؛ `next.config.ts` هنوز آن را برای مسیر پایه (basePath) میخواند.
 - **ممنوعیت مطلق Vercel:** **هرگز از ابزارها، اسکریپت‌ها یا سرویس‌های Vercel استفاده نکن.** هیچ فایل یا تنظیماتی مربوط به Vercel در انتشار این پروژه مجاز نیست.
 
 ### اکانت مجاز گیت‌هاب (Authorized GitHub Identity)
@@ -35,10 +37,26 @@
 - هرگز عبارت `[skip ci]` را در عنوان یا متن PR قرار نده، مگر اینکه صراحتاً قصد متوقف کردن بررسی‌های خودکار گیت‌هاب را داشته باشی.
 - قبل از ثبت PR، مطمئن شو هیچ مسیر تصویر شکسته یا فایل نمایشی (Placeholder) در مخزن وجود ندارد.
 
+### سیاست noindex (وضعیت فعلی)
+- سایت در حال حاضر noindex است. منبع این سیاست ثابت `SITE_INDEXABLE` در `lib/site.ts` است: `SITE_INDEXABLE = process.env.NEXT_PUBLIC_SITE_INDEXABLE === '1'`.
+- چون مقدار پیشفرض آن `false` است، متادیتای robots صفحهها `noindex, nofollow` و فایل `robots.txt` شامل `Disallow: /` است.
+- `lib/site.ts` منبع واحد آدرس سایت (`SITE_URL`) و تاریخ آخرین تغییر (`SITE_LAST_MODIFIED`) برای canonical و `og:url` و `sitemap.xml` است.
+- برای ساخت بیلد قابل ایندکس، متغیر `NEXT_PUBLIC_SITE_INDEXABLE=1` هنگام بیلد تنظیم میشود. هیچ workflowای این متغیر را تنظیم نمیکند.
+
+### بررسی خودکار (CI)
+- workflow `Showroom checks` در `.github/workflows/ci.yml` روی هر Pull Request و هر push به `main` اجرا میشود.
+- گامها: `npm ci` و `npm run lint` و `npm run typecheck` و `NEXT_PUBLIC_PAGES_EXPORT=1 npm run build` و بررسی وجود `out/index.html`.
+
+### قانون ادغام Pull Request
+- ادغام PR فقط با گزینهٔ `Create a merge commit` انجام شود.
+- از `Squash and merge` و `Rebase and merge` استفاده نشود و شاخهٔ کاری پس از ادغام حذف نشود.
+
 ---
 
 ## ۳. استانداردهای برند، سئو و جئو دنجِ نو (DENJENO SEO & GEO STANDARD)
-- **هویت برند:** نام رسمی برند **دنجِ نو (Denjeno)** با دامنه `https://denjeno.com` و شماره تماس رسمی `02147006700` است. هرگز نام برند را «دینجنو» ننویس.
+- **هویت برند:** نام رسمی برند **دنجِ نو (Denjeno)** است و هرگز نباید «دینجنو» نوشته شود. دامنهٔ تنظیمشده `www.denjeno.com` است.
+- **اطلاعات تماس رسمی:** هر دو شمارهٔ زیر رسمیاند: تلفن ثابت `021-47006700` (لینک `tel:+982147006700`) و واتساپ `09224011362` (لینک `https://wa.me/989224011362`)؛ ایمیل `dengno@gmail.com`؛ تلگرام `https://t.me/dengno`.
+- **تکمیل اطلاعات تماس:** ایمیل و تلگرام هنوز در کد سایت نیامدهاند و در مرحلهٔ بعدی به `lib/site.ts` اضافه میشوند. تلفن ثابت و واتساپ اکنون در ثابت `CONTACT` همان فایل تعریف شدهاند.
 - **زبان و بازار هدف:** تمام محتوای قابل مشاهده کاربر، متادیتاها و متن جایگزین تصاویر (`alt`) باید به زبان فارسی روان و متناسب با بازار دکوراسیون داخلی و کابینت ایران باشند.
 - **استراتژی جغرافیایی:**
   - **فاز اول (اولویت فعلی):** خدمات اجرایی، بازدید حضوری، اندازه‌گیری و نصب در **تهران و کرج**.

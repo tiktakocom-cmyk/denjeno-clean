@@ -27,6 +27,32 @@ npm test
 
 مدل داده، محدودیت‌ها و نقاط اتصال آتی در [معماری شوروم](docs/architecture.md) آمده‌اند.
 
-الگوی CI در [مستندات](docs/github-actions-ci.yml) قرار دارد. فعال‌سازی آن در GitHub به دسترسی workflow نیاز دارد.
+## استقرار
 
-برای تولید خروجی استاتیک GitHub Pages، متغیر `NEXT_PUBLIC_PAGES_BASE_PATH` را روی مسیر مخزن پیش‌نمایش، مانند `/denjeno-preview`، تنظیم کنید و `npm run build` را اجرا کنید. فقط محتوای پوشهٔ `out/` همراه با یک فایل خالی `.nojekyll` به شاخهٔ میزبانی منتقل می‌شود.
+- مخزن پروژه `tiktakocom-cmyk/denjeno-clean` است. سایت روی **GitHub Pages** و با workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) منتشر میشود؛ این workflow با push به `main` و همچنین `workflow_dispatch` اجرا میشود.
+- دامنهٔ تنظیمشده `www.denjeno.com` است (فایل `public/CNAME`).
+- خروجی یک static export است که با `NEXT_PUBLIC_PAGES_EXPORT=1 npm run build` ساخته میشود و پوشهٔ `out/` همراه `CNAME` و `.nojekyll` منتشر میگردد. برای ساخت همان خروجی بهصورت محلی، همان دستور را اجرا کنید.
+- متغیر `NEXT_PUBLIC_PAGES_BASE_PATH` در استقرار فعلی ([www.denjeno.com](http://www.denjeno.com) در ریشهٔ دامنه) استفاده نمیشود؛ `next.config.ts` هنوز آن را برای مسیر پایه (basePath) میخواند.
+
+## سیاست noindex
+
+سایت در حال حاضر noindex است. این سیاست با ثابت `SITE_INDEXABLE` در `lib/site.ts` کنترل میشود (`process.env.NEXT_PUBLIC_SITE_INDEXABLE === '1'`) و مقدار پیشفرض آن `false` است؛ بنابراین متادیتای robots صفحهها `noindex, nofollow` و `robots.txt` شامل `Disallow: /` است. `lib/site.ts` همچنین منبع واحد آدرس سایت (`SITE_URL`) و تاریخ آخرین تغییر (`SITE_LAST_MODIFIED`) برای canonical، `og:url` و `sitemap.xml` است. هیچ workflowای `NEXT_PUBLIC_SITE_INDEXABLE` را تنظیم نمیکند.
+
+## بررسی خودکار (CI)
+
+workflow **Showroom checks** در [`.github/workflows/ci.yml`](.github/workflows/ci.yml) روی هر Pull Request و هر push به `main` اجرا میشود و شامل `npm ci` و `npm run lint` و `npm run typecheck` و `NEXT_PUBLIC_PAGES_EXPORT=1 npm run build` و بررسی وجود `out/index.html` است.
+
+## اطلاعات تماس رسمی
+
+هر دو شمارهٔ زیر رسمیاند:
+
+- تلفن ثابت: `021-47006700` (`tel:+982147006700`)
+- واتساپ: `09224011362` (`https://wa.me/989224011362`)
+- ایمیل: `dengno@gmail.com`
+- تلگرام: `https://t.me/dengno`
+
+ایمیل و تلگرام هنوز در کد سایت نیامدهاند و در مرحلهٔ بعدی به `lib/site.ts` اضافه میشوند.
+
+## قانون ادغام Pull Request
+
+ادغام PR فقط با گزینهٔ `Create a merge commit` انجام شود؛ از `Squash and merge` و `Rebase and merge` استفاده نشود و شاخهٔ کاری پس از ادغام حذف نشود.
