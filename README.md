@@ -32,6 +32,7 @@ npm test
 - مخزن پروژه `tiktakocom-cmyk/denjeno-clean` است. سایت روی **GitHub Pages** و با workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) منتشر میشود؛ این workflow با push به `main` و همچنین `workflow_dispatch` اجرا میشود.
 - دامنهٔ تنظیمشده `www.denjeno.com` است (فایل `public/CNAME`).
 - خروجی یک static export است که با `NEXT_PUBLIC_PAGES_EXPORT=1 npm run build` ساخته میشود و پوشهٔ `out/` همراه `CNAME` و `.nojekyll` منتشر میگردد. برای ساخت همان خروجی بهصورت محلی، همان دستور را اجرا کنید.
+- متغیر `NEXT_PUBLIC_PAGES_BASE_PATH` در استقرار فعلی ([www.denjeno.com](http://www.denjeno.com) در ریشهٔ دامنه) استفاده نمیشود؛ `next.config.ts` هنوز آن را برای مسیر پایه (basePath) میخواند.
 
 ## سیاست noindex
 

@@ -14,6 +14,7 @@
 ### میزبانی و انتشار نهایی (Deployment Target)
 - **مخزن و میزبانی:** مخزن پروژه `tiktakocom-cmyk/denjeno-clean` است. میزبانی و انتشار نهایی سایت فقط روی GitHub Pages انجام میشود و دامنهٔ تنظیمشده `www.denjeno.com` است (فایل `public/CNAME`).
 - **روش استقرار:** workflow `.github/workflows/deploy.yml` با هر push به شاخهٔ `main` و همچنین `workflow_dispatch` اجرا میشود. وابستگیها با `npm ci` نصب میشوند و خروجی static export با `NEXT_PUBLIC_PAGES_EXPORT=1 npm run build` ساخته میشود؛ سپس وجود `out/index.html` و `out/CNAME` بررسی میشود، فایل `out/.nojekyll` ایجاد میشود و پوشهٔ `out/` به GitHub Pages منتشر میگردد.
+- **متغیر `NEXT_PUBLIC_PAGES_BASE_PATH`:** در استقرار فعلی ([www.denjeno.com](http://www.denjeno.com) در ریشهٔ دامنه) استفاده نمیشود؛ `next.config.ts` هنوز آن را برای مسیر پایه (basePath) میخواند.
 - **ممنوعیت مطلق Vercel:** **هرگز از ابزارها، اسکریپت‌ها یا سرویس‌های Vercel استفاده نکن.** هیچ فایل یا تنظیماتی مربوط به Vercel در انتشار این پروژه مجاز نیست.
 
 ### اکانت مجاز گیت‌هاب (Authorized GitHub Identity)
