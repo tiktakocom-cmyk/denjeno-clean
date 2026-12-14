@@ -1,6 +1,12 @@
 import type { Metadata } from 'next'
 import Link from '@/components/site-link'
 import '@fontsource-variable/vazirmatn'
+import '@fontsource/lalezar/400.css'
+import '@fontsource/vazirmatn/400.css'
+import '@fontsource/vazirmatn/500.css'
+import '@fontsource/vazirmatn/600.css'
+import '@fontsource/vazirmatn/700.css'
+import '@fontsource/jetbrains-mono/500.css'
 import { SITE_INDEXABLE, SITE_URL } from '@/lib/site'
 import './globals.css'
 
