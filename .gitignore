@@ -1,10 +1,10 @@
 node_modules/
 .next/
 out/
+.claude/worktrees/
 next-env.d.ts
 *.tsbuildinfo
 .env*
 !.env.example
 test-results/
 playwright-report/
-out/
