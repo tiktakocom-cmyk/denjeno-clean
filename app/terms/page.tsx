@@ -1,4 +1,8 @@
-export const metadata = { title: 'شرایط استفاده از پیش‌نمایش' }
+import { SITE_URL } from '@/lib/site'
+export const metadata = {
+  title: 'شرایط استفاده از پیش‌نمایش',
+  alternates: { canonical: `${SITE_URL}/terms/` },
+}
 
 export default function Terms() {
   return <article className="section narrow"><h1>شرایط استفاده از پیش‌نمایش</h1><p>راهنماها و مقایسه‌ها برای بررسی اولیه‌اند. برای سفارش، برگهٔ فنی محصول، اندازه‌گیری محل و پیشنهاد مکتوب را بررسی کنید.</p><p>تصاویر مفهومی‌اند. ذخیرهٔ پیش‌نویس به معنی ثبت سفارش یا رزرو مشاوره نیست.</p></article>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from '@/components/site-link'
 import { notFound } from 'next/navigation'
 import { CabinetComparison, MaterialSelector } from '@/components/project'
+import { SITE_INDEXABLE, SITE_URL } from '@/lib/site'
 import { tools } from '@/lib/tools'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -10,11 +11,13 @@ export const generateStaticParams = () => tools.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const tool = tools.find(item => item.slug === slug)
-    const canonicalUrl = 'https://www.denjeno.com/tools/' + slug
+    const canonicalUrl = `${SITE_URL}/tools/${slug}/`
   return {
     title: tool?.name,
     description: tool?.detail,
-    robots: !tool?.available ? { index: false, follow: true } : { index: true, follow: true },
+    robots: SITE_INDEXABLE
+      ? (tool?.available ? { index: true, follow: true } : { index: false, follow: true })
+      : { index: false, follow: false },
     alternates: { canonical: canonicalUrl },
     openGraph: { url: canonicalUrl },
   }
