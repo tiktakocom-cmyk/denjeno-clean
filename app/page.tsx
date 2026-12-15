@@ -219,7 +219,7 @@ export default function Home() {
                     <span className="font-label text-label-sm text-light-primary">پس از بازسازی — تم مشکی مات، سفید و چوب</span>
                     <span className="px-gutter-sm py-0.5 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
                   </div>
-                  <img src={asset("/images/image-placeholder.webp")} width={1200} height={800} alt="آشپزخانه خیابان فرشته پس از بازسازی با تم مشکی" className="w-full h-72 sm:h-80 object-cover object-center" />
+                  <img src={asset("/images/fereshteh-after-1.webp")} width={960} height={1280} alt="آشپزخانه خیابان فرشته پس از بازسازی با تم مشکی" className="w-full h-72 sm:h-80 object-cover object-center" />
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
@@ -228,7 +228,7 @@ export default function Home() {
                     <span className="font-label text-label-sm text-light-on-surface-variant">پیش از بازسازی — ستون یخچال و فر قدیمی</span>
                     <span className="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
                   </div>
-                  <img src={asset("/images/image-placeholder.webp")} width={1200} height={800} alt="ستون یخچال و فر قدیمی خیابان فرشته پیش از بازسازی" className="w-full h-72 sm:h-80 object-cover object-center" />
+                  <img src={asset("/images/fereshteh-before-2.webp")} width={720} height={1280} alt="ستون یخچال و فر قدیمی خیابان فرشته پیش از بازسازی" className="w-full h-72 sm:h-80 object-cover object-center" />
                 </div>
                 <div className="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col">
                   <div className="px-gutter-md py-gutter-xs border-b border-light-outline-variant flex items-center justify-between">
@@ -335,14 +335,14 @@ export default function Home() {
                     <span className="font-label text-label-sm text-light-on-surface-variant">وضعیت پیش از بازسازی</span>
                     <span className="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
                   </div>
-                  <img src={asset("/images/image-placeholder.webp")} width={1200} height={800} alt="وضعیت پیش از بازسازی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
+                  <img src={asset("/images/pasdaran-collage-before.webp")} width={542} height={386} alt="وضعیت پیش از بازسازی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
                 </div>
                 <div className="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col">
                   <div className="px-gutter-md py-gutter-xs border-b border-light-outline-variant flex items-center justify-between">
                     <span className="font-label text-label-sm text-light-primary">وضعیت پس از بازسازی و اجرا</span>
                     <span className="px-gutter-sm py-0.5 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
                   </div>
-                  <img src={asset("/images/image-placeholder.webp")} width={1200} height={800} alt="وضعیت پس از بازسازی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
+                  <img src={asset("/images/pasdaran-collage-after.webp")} width={542} height={354} alt="وضعیت پس از بازسازی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
@@ -351,14 +351,14 @@ export default function Home() {
                     <span className="font-label text-label-sm text-light-on-surface-variant">پیش از بازسازی — اپن و دهانه قدیمی</span>
                     <span className="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">قبل</span>
                   </div>
-                  <img src={asset("/images/image-placeholder.webp")} width={1200} height={800} alt="پیش از بازسازی اپن و دهانه قدیمی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
+                  <img src={asset("/images/pasdaran-open-before.webp")} width={1280} height={720} alt="پیش از بازسازی اپن و دهانه قدیمی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
                 </div>
                 <div className="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col">
                   <div className="px-gutter-md py-gutter-xs border-b border-light-outline-variant flex items-center justify-between">
                     <span className="font-label text-label-sm text-light-primary">پس از بازسازی — آرک و شلف چوبی</span>
                     <span className="px-gutter-sm py-0.5 rounded-full bg-light-primary font-label text-label-sm text-light-on-primary">بعد</span>
                   </div>
-                  <img src={asset("/images/image-placeholder.webp")} width={1200} height={800} alt="پس از بازسازی آرک و شلف چوبی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
+                  <img src={asset("/images/pasdaran-arch-shelf-after.webp")} width={868} height={1160} alt="پس از بازسازی آرک و شلف چوبی پروژه پاسداران" className="w-full h-64 object-cover object-center" />
                 </div>
               </div>
             </figure>
