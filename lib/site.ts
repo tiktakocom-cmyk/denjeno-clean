@@ -5,5 +5,6 @@ export const CONTACT = {
   phone: { display: '021-47006700', tel: '+982147006700' },
   whatsapp: { display: '09224011362', wa: '989224011362', url: 'https://wa.me/989224011362' },
   email: { display: 'dengno@gmail.com', url: 'mailto:dengno@gmail.com' },
-  telegram: { display: 'https://t.me/dengno', url: 'https://t.me/dengno' }
+  telegram: { display: 'https://t.me/dengno', url: 'https://t.me/dengno' },
+  bale: { url: 'https://ble.ir/denjeno' }
 }
