@@ -40,10 +40,10 @@ export function SiteFooter() {
           <div className="lg:col-span-2 flex flex-col gap-gutter-sm">
             <h3 className="font-title text-title-md text-light-on-primary">خدمات تخصصی</h3>
             <ul className="flex flex-col gap-2 font-body text-body-md text-light-on-primary/80">
-              <li><SiteLink href="/services/kitchen" className="hover:text-light-on-primary transition-colors">کابینت آشپزخانه</SiteLink></li>
-              <li><SiteLink href="/services/kitchen" className="hover:text-light-on-primary transition-colors">کمد دیواری و کلوزت</SiteLink></li>
-              <li><SiteLink href="/services/kitchen" className="hover:text-light-on-primary transition-colors">تی‌وی وال و پارتیشن</SiteLink></li>
-              <li><SiteLink href="/services/kitchen" className="hover:text-light-on-primary transition-colors">بازسازی و نوسازی</SiteLink></li>
+              <li><SiteLink href="/services/" className="hover:text-light-on-primary transition-colors">کابینت آشپزخانه</SiteLink></li>
+              <li><SiteLink href="/services/" className="hover:text-light-on-primary transition-colors">کمد دیواری و کلوزت</SiteLink></li>
+              <li><SiteLink href="/services/" className="hover:text-light-on-primary transition-colors">تی‌وی وال و پارتیشن</SiteLink></li>
+              <li><SiteLink href="/services/" className="hover:text-light-on-primary transition-colors">بازسازی و نوسازی</SiteLink></li>
             </ul>
           </div>
 
@@ -52,10 +52,10 @@ export function SiteFooter() {
             <h3 className="font-title text-title-md text-light-on-primary">دسترسی سریع</h3>
             <ul className="flex flex-col gap-2 font-body text-body-md text-light-on-primary/80">
               <li><SiteLink href="/" className="hover:text-light-on-primary transition-colors">صفحه اصلی</SiteLink></li>
-              <li><SiteLink href="/project-brief" className="hover:text-light-on-primary transition-colors">نمونه‌کارهای اجراشده</SiteLink></li>
-              <li><SiteLink href="/guides" className="hover:text-light-on-primary transition-colors">مجله تخصصی دنج نو</SiteLink></li>
-              <li><SiteLink href="/about" className="hover:text-light-on-primary transition-colors">درباره ما و کارگاه کن</SiteLink></li>
-              <li><SiteLink href="/guides/review-quote" className="hover:text-light-on-primary transition-colors">۷ نکته قرارداد کابینت</SiteLink></li>
+              <li><SiteLink href="/portfolio/" className="hover:text-light-on-primary transition-colors">نمونه‌کارهای اجراشده</SiteLink></li>
+              <li><SiteLink href="/magazine/" className="hover:text-light-on-primary transition-colors">مجله تخصصی دنج نو</SiteLink></li>
+              <li><SiteLink href="/about/" className="hover:text-light-on-primary transition-colors">درباره ما و کارگاه کن</SiteLink></li>
+              <li><SiteLink href="/magazine/cabinet-contract-tips/" className="hover:text-light-on-primary transition-colors">۷ نکته قرارداد کابینت</SiteLink></li>
             </ul>
           </div>
 
@@ -88,7 +88,7 @@ export function SiteFooter() {
             <span>•</span>
             <a href={CONTACT.email.url} className="font-mono hover:text-light-on-primary transition-colors" dir="ltr">dengno@gmail.com</a>
             <span>•</span>
-            <a href="#" className="inline-flex items-center gap-1 hover:text-light-on-primary transition-colors">
+            <a href="#top" className="inline-flex items-center gap-1 hover:text-light-on-primary transition-colors">
               <span>بازگشت به بالا</span>
               <Icon name="arrow_upward" />
             </a>
