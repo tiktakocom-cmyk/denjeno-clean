@@ -17,10 +17,10 @@ export function SiteHeader() {
 
         <nav aria-label="ناوبری اصلی" className="hidden md:flex items-center gap-gutter-xl">
           <SiteLink href="/" aria-current="page" className="font-label text-label-lg text-light-primary font-semibold transition-colors duration-state-change">صفحه اصلی</SiteLink>
-          <SiteLink href="/services/kitchen" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">خدمات ما</SiteLink>
-          <SiteLink href="/guides" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">مجله</SiteLink>
-          <SiteLink href="/project-brief" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">نمونه کارها</SiteLink>
-          <SiteLink href="/about" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">درباره ما</SiteLink>
+          <SiteLink href="/services/" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">خدمات ما</SiteLink>
+          <SiteLink href="/magazine/" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">مجله</SiteLink>
+          <SiteLink href="/portfolio/" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">نمونه کارها</SiteLink>
+          <SiteLink href="/about/" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">درباره ما</SiteLink>
         </nav>
 
         <div className="flex items-center gap-gutter-md shrink-0">
@@ -86,10 +86,10 @@ export function SiteHeader() {
           </summary>
           <nav aria-label="منوی موبایل" className="absolute left-0 top-full mt-2 w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-sm z-40 flex flex-col gap-1">
             <SiteLink href="/" aria-current="page" className="font-label text-label-lg text-light-primary font-semibold px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">صفحه اصلی</SiteLink>
-            <SiteLink href="/services/kitchen" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">خدمات ما</SiteLink>
-            <SiteLink href="/guides" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">مجله</SiteLink>
-            <SiteLink href="/project-brief" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">نمونه کارها</SiteLink>
-            <SiteLink href="/about" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">درباره ما</SiteLink>
+            <SiteLink href="/services/" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">خدمات ما</SiteLink>
+            <SiteLink href="/magazine/" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">مجله</SiteLink>
+            <SiteLink href="/portfolio/" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">نمونه کارها</SiteLink>
+            <SiteLink href="/about/" className="font-label text-label-lg text-light-on-surface-variant px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">درباره ما</SiteLink>
             <a href={CONTACT.phone.tel} className="font-label text-label-lg text-light-primary px-gutter-sm py-2 rounded-lg hover:bg-light-surface-container-low">تماس: {CONTACT.phone.display}</a>
           </nav>
         </details>
