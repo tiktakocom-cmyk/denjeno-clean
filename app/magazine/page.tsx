@@ -91,7 +91,7 @@ export default function Magazine() {
                   <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 bg-gradient-to-t from-black/75 via-black/20 to-transparent text-white">
                     <span className="font-label text-label-sm text-white/80">پرونده ویژه این شماره</span>
                     <h2 className="font-headline text-headline-md text-white mt-2">۱۵ مجموعه و برند مطرح کابینت سفارشی در ایران</h2>
-                    <p className="font-body text-body-sm text-white/85 mt-2">راهنمای مقایسه پیش از انتخاب سازنده</p>
+                    <p className="font-body text-body-md text-white/85 mt-2">راهنمای مقایسه پیش از انتخاب سازنده</p>
                   </div>
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function Magazine() {
                   {article.href ? (
                     <SiteLink href={article.href} className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-light-primary-container self-start">خواندن مقاله <Icon name="arrow_back" /></SiteLink>
                   ) : (
-                    <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant self-start">پرونده ویژه این شماره • در حال آماده‌سازی</span>
+                    <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant self-start">پرونده ویژه این شماره • معرفی و چک‌لیست در همین صفحه</span>
                   )}
                 </div>
               </article>
