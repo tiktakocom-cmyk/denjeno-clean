@@ -14,65 +14,56 @@ export function MagazineTabs() {
     const resetBtn = document.querySelector<HTMLButtonElement>('#journal-reset-btn')
     const searchForm = document.querySelector<HTMLFormElement>('#journal-search-form')
     const searchInput = document.querySelector<HTMLInputElement>('#journal-search-input')
-    const topicChips = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic-chip'))
-
     if (!tabs.length || !cards.length) return
 
     let activeFilter = 'all'
-
     const updateCount = () => {
-      const visible = cards.filter((c) => c.style.display !== 'none').length
+      const visible = cards.filter((card) => card.style.display !== 'none').length
       if (countEl) countEl.textContent = `${visible} مقاله`
       if (emptyEl) emptyEl.hidden = visible > 0
     }
-
     const setActiveTab = (active: string) => {
       tabs.forEach((tab) => {
-        tab.className = tab.dataset.filter === active ? ACTIVE_CLS : INACTIVE_CLS
+        const selected = tab.dataset.filter === active
+        tab.className = selected ? ACTIVE_CLS : INACTIVE_CLS
+        tab.setAttribute('aria-pressed', String(selected))
       })
     }
-
     const applyFilters = () => {
-      const q = (searchInput?.value ?? '').trim().toLowerCase()
+      const query = (searchInput?.value ?? '').trim().toLocaleLowerCase('fa')
       cards.forEach((card) => {
         const category = card.dataset.category ?? ''
-        const searchText = (card.dataset.search ?? '').toLowerCase()
-        const matchesFilter = activeFilter === 'all' || category === activeFilter
-        const matchesSearch = !q || searchText.includes(q)
-        card.style.display = matchesFilter && matchesSearch ? '' : 'none'
+        const searchable = (card.dataset.search ?? '').toLocaleLowerCase('fa')
+        card.style.display = (activeFilter === 'all' || category === activeFilter) && (!query || searchable.includes(query)) ? '' : 'none'
       })
       updateCount()
     }
-
-    const handleTab = (tab: HTMLButtonElement) => {
+    const onTabClick = (event: Event) => {
+      const tab = event.currentTarget as HTMLButtonElement
       activeFilter = tab.dataset.filter ?? 'all'
       if (searchInput) searchInput.value = ''
       setActiveTab(activeFilter)
       applyFilters()
     }
-
-    const handleTopic = (chip: HTMLButtonElement) => {
-      const topic = chip.dataset.topic ?? ''
-      activeFilter = topic === 'lifestyle' ? 'lifestyle' : topic
-      const tab = tabs.find((t) => t.dataset.filter === activeFilter)
-      if (tab) tab.click()
-    }
-
-    const handleSearch = () => applyFilters()
-
-    tabs.forEach((tab) => tab.addEventListener('click', () => handleTab(tab)))
-    topicChips.forEach((chip) => chip.addEventListener('click', () => handleTopic(chip)))
-    searchForm?.addEventListener('submit', (e) => { e.preventDefault(); handleSearch() })
-    searchInput?.addEventListener('input', handleSearch)
-    resetBtn?.addEventListener('click', () => {
+    const onSearch = () => applyFilters()
+    const onSubmit = (event: Event) => { event.preventDefault(); applyFilters() }
+    const onReset = () => {
       activeFilter = 'all'
       if (searchInput) searchInput.value = ''
       setActiveTab('all')
       applyFilters()
-    })
-
+    }
+    tabs.forEach((tab) => tab.addEventListener('click', onTabClick))
+    searchForm?.addEventListener('submit', onSubmit)
+    searchInput?.addEventListener('input', onSearch)
+    resetBtn?.addEventListener('click', onReset)
     updateCount()
+    return () => {
+      tabs.forEach((tab) => tab.removeEventListener('click', onTabClick))
+      searchForm?.removeEventListener('submit', onSubmit)
+      searchInput?.removeEventListener('input', onSearch)
+      resetBtn?.removeEventListener('click', onReset)
+    }
   }, [])
-
   return null
 }
